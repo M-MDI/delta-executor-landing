@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Executor [OFFICIAL APK 2026]</title>
+
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: #fff;
+    font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.2;
+    min-height: 100vh;
+    position: relative;
+    background-color: #05080f;
+    background-image: url(https://delta-executor.com/wp-content/uploads/2026/01/Delta-Exploits-backgroung-image-1024x576.webp);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(15, 10, 35, 0.82), rgba(3, 6, 12, 0.85));
+    z-index: 0;
+    pointer-events: none;
+  }
+  header, section, .delta-modal { position: relative; z-index: 1; }
+
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* Header */
+  .site-header {
+    background: linear-gradient(135deg, rgba(15, 10, 35, 0.85), rgba(5, 8, 15, 0.9));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 30px rgba(139, 92, 246, 0.15);
+    padding: 0 clamp(14px, 4vw, 40px);
+  }
+  .header-inner {
+    max-width: 1090px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+    min-height: 72px;
+  }
+  .main-title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+  .main-title a {
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s;
+  }
+  .main-title a:hover { opacity: 0.9; }
+  .logo-image {
+    height: clamp(36px, 5vw, 48px);
+    width: auto;
+    filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.5));
+    animation: logo-pulse 3s ease-in-out infinite;
+  }
+  @keyframes logo-pulse {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.5)); }
+    50% { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.8)); }
+  }
+  .main-nav ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; align-items: center;
+  }
+  .lang-item a {
+    display: inline-flex; align-items: center; gap: .45em;
+    padding: 10px 12px;
+    color: #fff; font-weight: bold;
+    font-size: clamp(13px, 3.4vw, 15px);
+    border-radius: 8px;
+    transition: background .2s;
+    cursor: pointer;
+  }
+  .lang-item a:hover {
+    background: rgba(139, 92, 246, 0.15);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+  }
+  .pll-switcher-flag {
+    display: inline-block; flex-shrink: 0; width: 18px;
+    overflow: hidden; aspect-ratio: 3/2; border-radius: 2px;
+  }
+  .pll-switcher-flag img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Hero */
+  .wp-block-cover {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    min-height: calc(100vh - 64px);
+    padding: clamp(30px, 7vw, 70px) clamp(14px, 4vw, 40px);
+    overflow: hidden;
+    background: transparent;
+  }
+  .wp-block-cover__inner-container {
+    position: relative; z-index: 2; width: 100%; max-width: 900px;
+    margin: 0 auto; text-align: center;
+  }
+  .ad-label {
+    display: block; font-size: clamp(9px, 2.2vw, 11px);
+    color: #ccc; margin-bottom: 8px; letter-spacing: .04em;
+  }
+  .ad-slot {
+    min-height: 60px;
+    display: flex; justify-content: center; align-items: center;
+    margin-bottom: clamp(10px, 3vw, 20px);
+  }
+  h1.hero-heading {
+    color: #fff;
+    font-size: clamp(26px, 7vw, 42px);
+    font-weight: bold;
+    margin: clamp(8px, 2vw, 18px) 0 clamp(6px, 2vw, 12px);
+    line-height: 1.1;
+    text-shadow: 0 0 30px rgba(139, 92, 246, 0.4), 0 0 60px rgba(99, 102, 241, 0.2);
+  }
+
+  /* Buttons */
+  .button-row {
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(8px, 2vw, 12px);
+    margin: clamp(6px, 2vw, 12px) 0;
+  }
+  .gb-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: .5em;
+    font-size: clamp(15px, 4vw, 19px);
+    font-weight: bold;
+    padding: clamp(12px, 3vw, 16px) clamp(22px, 6vw, 42px);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #3b82f6 100%);
+    color: #fff;
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    cursor: pointer;
+    transition: all .3s ease;
+    min-width: 0;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.2);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  .gb-button:hover, .gb-button:active, .gb-button:focus {
+    background: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #60a5fa 100%);
+    box-shadow: 0 6px 30px rgba(139, 92, 246, 0.6), 0 0 60px rgba(139, 92, 246, 0.4);
+    transform: translateY(-2px);
+  }
+  .gb-button:active { transform: translateY(0) scale(.97); }
+  .gb-icon { line-height: 0; display: inline-flex; }
+  .gb-icon svg { width: 1em; height: 1em; fill: currentColor; }
+
+  @media (max-width: 520px) {
+    .button-row { flex-direction: column; align-items: stretch; }
+    .gb-button { width: 100%; max-width: none; }
+  }
+
+  /* Modal */
+  .delta-modal {
+    position: fixed; inset: 0; z-index: 999999;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden;
+    transition: opacity .25s, visibility .25s;
+    font-family: Arial, sans-serif;
+    padding: 16px;
+  }
+  .delta-modal.open { opacity: 1; visibility: visible; }
+  .delta-modal-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .delta-modal-panel {
+    position: relative;
+    background: linear-gradient(135deg, rgba(15, 10, 35, 0.85), rgba(5, 8, 15, 0.9));
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 16px;
+    padding: clamp(24px, 5vw, 40px) clamp(18px, 4.5vw, 32px);
+    max-width: 480px;
+    width: 100%;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3), 0 0 100px rgba(99, 102, 241, 0.2);
+    text-align: center;
+    -webkit-overflow-scrolling: touch;
+  }
+  .delta-modal-title {
+    color: #fff;
+    margin: 0 0 6px;
+    font-size: clamp(18px, 4.6vw, 22px);
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+  }
+  .delta-modal-sub {
+    color: #c4b5fd;
+    font-size: clamp(12px, 3.2vw, 14px);
+    margin: 0 0 22px;
+    line-height: 1.5;
+  }
+
+  /* Generation step */
+  .gen-wrap { text-align: left; }
+  .gen-head { text-align: center; margin-bottom: 22px; }
+  .gen-head h2 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: clamp(18px, 4.6vw, 22px);
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  }
+  .gen-head p { margin: 0; color: #c4b5fd; font-size: clamp(12px, 3.2vw, 14px); line-height: 1.5; }
+
+  .gen-progress-wrap {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 22px;
+  }
+  .gen-progress-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,.08);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+  .gen-progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #8b5cf6, #6366f1, #3b82f6, #06b6d4);
+    border-radius: 999px;
+    transition: width .35s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6), 0 0 40px rgba(99, 102, 241, 0.4);
+  }
+  .gen-percent {
+    font-size: clamp(12px, 3.2vw, 13px);
+    font-weight: 700;
+    color: #a78bfa;
+    min-width: 44px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
+  }
+
+  .gen-steps {
+    display: flex; flex-direction: column;
+    gap: 8px;
+  }
+  .gen-step {
+    display: flex; align-items: center; gap: 10px;
+    padding: clamp(8px, 2vw, 10px) clamp(10px, 2.5vw, 14px);
+    border-radius: 8px;
+    background: rgba(139, 92, 246, 0.05);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    font-size: clamp(12px, 3.2vw, 13px);
+    color: #9ca3af;
+    transition: all .3s ease;
+  }
+  .gen-step.active {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(139, 92, 246, 0.5);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+  }
+  .gen-step.done {
+    color: #a78bfa;
+    border-color: rgba(167, 139, 250, 0.4);
+    background: rgba(167, 139, 250, 0.08);
+  }
+  .gen-step-icon {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900;
+    transition: all .3s ease;
+  }
+  .gen-step.active .gen-step-icon {
+    border-color: #8b5cf6;
+    border-top-color: transparent;
+    animation: cap-spin .7s linear infinite;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+  }
+  .gen-step.done .gen-step-icon {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    border-color: #8b5cf6;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+  }
+  .gen-step.done .gen-step-icon::after { content: '✓'; }
+
+  /* CAPTCHA */
+  .cap-widget {
+    display: flex; align-items: center;
+    background: #fff; border: 1px solid #d3d3d3; border-radius: 3px;
+    padding: 12px 14px; max-width: 360px; width: 100%; margin: 0 auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08); color: #222; position: relative;
+  }
+  .cap-check {
+    width: 28px; height: 28px; border: 2px solid #c1c1c1; border-radius: 2px;
+    background: #fff; cursor: pointer; position: relative; margin-right: 12px;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .cap-check svg { width: 22px; height: 22px; opacity: 0; transition: opacity .15s; }
+  .cap-check.checked { border-color: #1e9e5a; }
+  .cap-check.checked svg { opacity: 1; }
+  .cap-spinner {
+    display: none; width: 20px; height: 20px;
+    border: 2px solid transparent; border-top-color: #8b5cf6;
+    border-radius: 50%; animation: cap-spin .7s linear infinite; position: absolute;
+  }
+  .cap-check.checking .cap-spinner { display: block; }
+  .cap-check.checking svg { opacity: 0; }
+  @keyframes cap-spin { to { transform: rotate(360deg); } }
+  .cap-label {
+    flex: 1; font-size: clamp(13px, 3.4vw, 14px); color: #222; user-select: none;
+    cursor: pointer; text-align: left;
+  }
+  .cap-brand {
+    display: flex; flex-direction: column; align-items: center;
+    font-size: 8px; color: #666; gap: 2px; padding-left: 10px;
+    border-left: 1px solid #e0e0e0; margin-left: 10px;
+  }
+  .cap-brand svg { width: 22px; height: 22px; }
+  .cap-brand a { color: #666; text-decoration: none; }
+  .cap-brand a:hover { text-decoration: underline; }
+
+  /* Loading */
+  .delta-loader {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 30px 20px; color: #c4b5fd;
+  }
+  .delta-spinner {
+    width: 40px; height: 40px; border: 3px solid rgba(139, 92, 246, 0.2);
+    border-top-color: #8b5cf6; border-radius: 50%;
+    animation: cap-spin .8s linear infinite; margin-bottom: 16px;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  }
+
+  @media (max-width: 380px) {
+    .delta-modal-panel { border-radius: 10px; }
+  }
+
+  @media (max-width: 768px) {
+    body { background-attachment: scroll; background-position: top center; }
+  }
+</style>
+
+<!-- ============================================================
+     CONTENT LOCKER INTEGRATION
+     ============================================================ -->
+<script type="text/javascript">
+    var YdZXu_XOg_gJlqFc={"it":4644933,"key":"db4b1"};
+</script>
+<script src="https://d18k3i06xdslhs.cloudfront.net/c2229e9.js" onerror="window.lockerScriptError = true;"></script>
+<!-- ============================================================ -->
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <p class="main-title">
+      <a href="" onclick="location.reload(); return false;" aria-label="Delta Executor — reload page">
+        <img src="05aa81ea-a704-443a-8e96-5983b82db586.png" alt="Delta Executor Logo" class="logo-image">
+      </a>
+    </p>
+    <nav class="main-nav" aria-label="Language">
+      <ul>
+        <li class="lang-item">
+          <a href="#" onclick="return false;" aria-label="English (selected)">
+            <span class="pll-switcher-flag">
+              <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20900%20600'%3E%3Cpath%20fill='%23b31942'%20d='M0%200h900v600H0'/%3E%3Cpath%20stroke='%23fff'%20stroke-width='46'%20d='M0%2069h900m0%2093H0m0%2092h900m0%2092H0m0%2092h900m0%2093H0'/%3E%3Cpath%20fill='%230a3161'%20d='M0%200h406v323H0'/%3E%3Cg%20id='e'%3E%3Cg%20id='d'%3E%3Cg%20id='f'%3E%3Cg%20id='c'%3E%3Cg%20id='b'%3E%3Cpath%20id='a'%20fill='%23fff'%20d='m18%2048%2011-33%2010%2033-29-21h36'/%3E%3Cuse%20y='65'%20href='%23a'/%3E%3C/g%3E%3Cuse%20y='129'%20href='%23b'/%3E%3C/g%3E%3Cuse%20y='258'%20href='%23a'/%3E%3C/g%3E%3Cuse%20x='34'%20y='32'%20href='%23c'/%3E%3C/g%3E%3Cuse%20x='68'%20href='%23d'/%3E%3C/g%3E%3Cuse%20x='136'%20href='%23e'/%3E%3Cuse%20x='273'%20href='%23d'/%3E%3Cuse%20x='342'%20href='%23f'/%3E%3C/svg%3E" alt="" width="18" height="12">
+            </span>
+            <span>English</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="wp-block-cover">
+  <div class="wp-block-cover__inner-container">
+    <small class="ad-label">Advertisement</small>
+    <div class="ad-slot" id="ad-slot-top"></div>
+    <h1 class="hero-heading"><strong>Delta Executor</strong></h1>
+
+    <div class="button-row">
+      <button class="gb-button" type="button" data-platform="android">
+        <span class="gb-icon"><svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"><path d="M420.55,301.93a24,24,0,1,1,24-24,24,24,0,0,1-24,24m-265.1,0a24,24,0,1,1,24-24,24,24,0,0,1-24,24m273.7-144.48,47.94-83a10,10,0,1,0-17.27-10h0l-48.54,84.07a301.25,301.25,0,0,0-246.56,0L116.18,64.45a10,10,0,1,0-17.27,10h0l47.94,83C64.53,202.22,8.24,285.55,0,384H576c-8.24-98.45-64.54-181.78-146.85-226.55"/></svg></span>
+        <span class="gb-button-text">Android</span>
+      </button>
+    </div>
+
+    <div class="button-row">
+      <button class="gb-button" type="button" data-platform="ios">
+        <span class="gb-icon"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM127 384.5c-5.5 9.6-17.8 12.8-27.3 7.3-9.6-5.5-12.8-17.8-7.3-27.3l14.3-24.7c16.1-4.9 29.3-1.1 39.6 11.4L127 384.5zm138.9-53.9H84c-11 0-20-9-20-20s9-20 20-20h51l65.4-113.2-20.5-35.4c-5.5-9.6-2.2-21.8 7.3-27.3 9.6-5.5 21.8-2.2 27.3 7.3l8.9 15.4 8.9-15.4c5.5-9.6 17.8-12.8 27.3-7.3 9.6 5.5 12.8 17.8 7.3 27.3l-85.8 148.6h62.1c20.2 0 31.5 23.7 22.7 40zm98.1 0h-29l19.6 33.9c5.5 9.6 2.2 21.8-7.3 27.3-9.6 5.5-21.8 2.2-27.3-7.3-32.9-56.9-57.5-99.7-74-128.1-16.7-29-4.8-58 7.1-67.8 13.1 22.7 32.7 56.7 58.9 102h52c11 0 20 9 20 20 0 11.1-9 20-20 20z"/></svg></span>
+        <span class="gb-button-text">iOS</span>
+      </button>
+      <button class="gb-button" type="button" data-platform="vng">
+        <span class="gb-icon"><svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"><path d="M420.55,301.93a24,24,0,1,1,24-24,24,24,0,0,1-24,24m-265.1,0a24,24,0,1,1,24-24,24,24,0,0,1-24,24m273.7-144.48,47.94-83a10,10,0,1,0-17.27-10h0l-48.54,84.07a301.25,301.25,0,0,0-246.56,0L116.18,64.45a10,10,0,1,0-17.27,10h0l47.94,83C64.53,202.22,8.24,285.55,0,384H576c-8.24-98.45-64.54-181.78-146.85-226.55"/></svg></span>
+        <span class="gb-button-text">VNG</span>
+      </button>
+    </div>
+
+    <div class="button-row">
+      <button class="gb-button" type="button" data-platform="windows">
+        <span class="gb-icon"><svg viewBox="0 0 448 512" height="1em" xmlns="http://www.w3.org/2000/svg"><path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/></svg></span>
+        <span class="gb-button-text">Windows</span>
+      </button>
+      <button class="gb-button" type="button" data-platform="mac">
+        <span class="gb-icon"><svg viewBox="0 0 24 24" fill="currentColor" height="24" width="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.537 12.625a4.421 4.421 0 0 0 2.684 4.047 10.96 10.96 0 0 1-1.384 2.845c-.834 1.218-1.7 2.432-3.062 2.457-1.34.025-1.77-.794-3.3-.794-1.531 0-2.01.769-3.275.82-1.316.049-2.317-1.318-3.158-2.532-1.72-2.484-3.032-7.017-1.27-10.077A4.9 4.9 0 0 1 8.91 6.884c1.292-.025 2.51.869 3.3.869.789 0 2.27-1.075 3.828-.917a4.67 4.67 0 0 1 3.66 1.984 4.524 4.524 0 0 0-2.16 3.805m-2.52-7.432A4.4 4.4 0 0 0 16.06 2a4.482 4.482 0 0 0-2.945 1.516 4.185 4.185 0 0 0-1.061 3.093 3.708 3.708 0 0 0 2.967-1.416Z"/></svg></span>
+        <span class="gb-button-text">Mac</span>
+      </button>
+    </div>
+
+    <div class="button-row">
+      <button class="gb-button" type="button" data-platform="direct-install">
+        <span class="gb-icon"><svg viewBox="0 0 24 24" fill="none" height="24" width="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 14v4.833A1.166 1.166 0 0 1 16.833 20H5.167A1.167 1.167 0 0 1 4 18.833V7.167A1.166 1.166 0 0 1 5.167 6h4.618m4.447-2H20v5.768m-7.889 2.121 7.778-7.778" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor"/></svg></span>
+        <span class="gb-button-text">Direct Install</span>
+      </button>
+      <button class="gb-button" type="button" data-platform="discord">
+        <span class="gb-icon"><svg viewBox="0 0 24 24" fill="currentColor" height="24" width="24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.942 5.556a16.3 16.3 0 0 0-4.126-1.3 12.04 12.04 0 0 0-.529 1.1 15.175 15.175 0 0 0-4.573 0 11.586 11.586 0 0 0-.535-1.1 16.274 16.274 0 0 0-4.129 1.3 17.392 17.392 0 0 0-2.868 11.662 15.785 15.785 0 0 0 4.963 2.521c.41-.564.773-1.16 1.084-1.785a10.638 10.638 0 0 1-1.706-.83c.143-.106.283-.217.418-.331a11.664 11.664 0 0 0 10.118 0c.137.114.277.225.418.331-.544.328-1.116.606-1.71.832a12.58 12.58 0 0 0 1.084 1.785 16.46 16.46 0 0 0 5.064-2.595 17.286 17.286 0 0 0-2.973-11.59ZM8.678 14.813a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.918 1.918 0 0 1 1.8 2.047 1.929 1.929 0 0 1-1.8 2.045Zm6.644 0a1.94 1.94 0 0 1-1.8-2.045 1.93 1.93 0 0 1 1.8-2.047 1.919 1.919 0 0 1 1.8 2.047 1.93 1.93 0 0 1-1.8 2.045Z"/></svg></span>
+        <span class="gb-button-text">Discord</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODAL ================= -->
+<div class="delta-modal" id="deltaModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="delta-modal-backdrop"></div>
+  <div class="delta-modal-panel">
+
+    <!-- Step 0: Generation -->
+    <div id="stepGenerate">
+      <div class="gen-wrap">
+        <div class="gen-head">
+          <h2 id="modalTitle">Preparing Your Download</h2>
+          <p>Please wait while we generate your file and activate your license key.</p>
+        </div>
+
+        <div class="gen-progress-wrap">
+          <div class="gen-progress-bar">
+            <div class="gen-progress-fill" id="genFill"></div>
+          </div>
+          <div class="gen-percent" id="genPercent">0%</div>
+        </div>
+
+        <div class="gen-steps" id="genSteps">
+          <div class="gen-step" data-step="0"><span class="gen-step-icon"></span><span>Connecting to secure server</span></div>
+          <div class="gen-step" data-step="1"><span class="gen-step-icon"></span><span>Verifying device compatibility</span></div>
+          <div class="gen-step" data-step="2"><span class="gen-step-icon"></span><span>Generating download link</span></div>
+          <div class="gen-step" data-step="3"><span class="gen-step-icon"></span><span>Activating license key</span></div>
+          <div class="gen-step" data-step="4"><span class="gen-step-icon"></span><span>Finalizing package</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Opening Locker -->
+    <div id="stepOffers" hidden>
+      <div class="delta-loader">
+        <div class="delta-spinner"></div>
+        <p style="margin:6px 0 0;font-size:14px">Opening content locker…</p>
+        <p style="margin:14px 0 0;color:#a78bfa;font-size:13px;text-shadow:0 0 10px rgba(167,139,250,0.5)">✓ Preparing your download</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var GEN_STEP_MS     = 620;
+  var GEN_FINALIZE_MS = 420;
+  var LOCKER_DELAY_MS = 500;
+
+  var modal          = document.getElementById('deltaModal');
+  var stepGenerate   = document.getElementById('stepGenerate');
+  var stepOffers     = document.getElementById('stepOffers');
+
+  var genFill        = document.getElementById('genFill');
+  var genPercent     = document.getElementById('genPercent');
+  var genStepEls     = document.querySelectorAll('#genSteps .gen-step');
+
+  var sessionNonce    = 0;
+  var cancelGen       = null;
+  var lockerLaunched  = false;
+
+  /* ---------- CHECK FOR AD BLOCKER ON LOAD ---------- */
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      if (window.lockerScriptError) {
+        console.warn('[Delta] Locker script was blocked by ad blocker');
+      }
+    }, 2000);
+  });
+
+  /* ---------- OPEN ---------- */
+  function openModal(platform) {
+    sessionNonce++;
+
+    resetGeneration();
+
+    stepGenerate.hidden = false;
+    stepOffers.hidden   = true;
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+
+    if (lockerLaunched) return;
+
+    runGeneration(sessionNonce, function () {
+      stepGenerate.hidden = true;
+      stepOffers.hidden   = false;
+      launchLocker(sessionNonce);
+    });
+  }
+
+  function resetGeneration() {
+    genFill.style.width = '0%';
+    genPercent.textContent = '0%';
+    for (var i = 0; i < genStepEls.length; i++) {
+      genStepEls[i].classList.remove('active', 'done');
+    }
+  }
+
+  /* ---------- BUTTONS ---------- */
+  var buttons = document.querySelectorAll('[data-platform]');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function (e) {
+      e.preventDefault();
+      openModal(this.getAttribute('data-platform'));
+    });
+  }
+
+  /* ---------- GENERATION ANIMATION ---------- */
+  function runGeneration(nonce, onComplete) {
+    resetGeneration();
+
+    var totalSteps = genStepEls.length;
+    var totalTime  = totalSteps * GEN_STEP_MS;
+    var startTime  = performance.now();
+    var rafId      = null;
+    var done       = false;
+
+    function cancel() {
+      done = true;
+      if (rafId) cancelAnimationFrame(rafId);
+    }
+
+    function activateStep(index) {
+      for (var i = 0; i < genStepEls.length; i++) {
+        var el = genStepEls[i];
+        el.classList.remove('active');
+        if (i < index) el.classList.add('done');
+      }
+      if (index >= 0 && index < totalSteps) {
+        genStepEls[index].classList.remove('done');
+        genStepEls[index].classList.add('active');
+      }
+    }
+
+    function tick(now) {
+      if (done || sessionNonce !== nonce) return;
+
+      var elapsed  = now - startTime;
+      var progress = Math.min(elapsed / totalTime, 1);
+      var percent  = Math.round(progress * 100);
+
+      genFill.style.width = percent + '%';
+      genPercent.textContent = percent + '%';
+
+      var currentStep = Math.min(Math.floor(progress * totalSteps), totalSteps - 1);
+      activateStep(currentStep);
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        for (var i = 0; i < genStepEls.length; i++) {
+          genStepEls[i].classList.remove('active');
+          genStepEls[i].classList.add('done');
+        }
+        genFill.style.width = '100%';
+        genPercent.textContent = '100%';
+
+        setTimeout(function () {
+          if (done || sessionNonce !== nonce) return;
+          done = true;
+          if (typeof onComplete === 'function') onComplete();
+        }, GEN_FINALIZE_MS);
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+    cancelGen = cancel;
+  }
+
+  /* ---------- LAUNCH LOCKER ---------- */
+  function launchLocker(nonce) {
+    if (lockerLaunched) return;
+
+    setTimeout(function () {
+      if (sessionNonce !== nonce) return;
+      lockerLaunched = true;
+
+      // Check if the locker script was blocked (Brave adblock)
+      if (window.lockerScriptError) {
+        showAdBlockError();
+        return;
+      }
+
+      // First try: Call _dS() immediately without hiding modal
+      if (typeof window._dS === 'function') {
+        try {
+          console.log('[Delta] Calling _dS() (first attempt)...');
+          window._dS();
+          // If successful, hide modal after a short delay
+          setTimeout(function() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }, 500);
+          return;
+        } catch (e) {
+          console.warn('[Delta] _dS() threw an error:', e);
+        }
+      }
+
+      // Second try: Hide modal first, then call _dS()
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+
+      setTimeout(function() {
+        if (typeof window._dS === 'function') {
+          try {
+            console.log('[Delta] Calling _dS() (second attempt)...');
+            window._dS();
+          } catch (e) {
+            console.warn('[Delta] _dS() threw an error:', e);
+            showError();
+          }
+        } else {
+          console.warn('[Delta] _dS function not found, retrying...');
+          // Retry after another delay
+          setTimeout(function() {
+            if (typeof window._dS === 'function') {
+              try {
+                console.log('[Delta] Retry: Calling _dS()...');
+                window._dS();
+              } catch (e) {
+                console.warn('[Delta] _dS() threw an error on retry:', e);
+                showError();
+              }
+            } else {
+              console.error('[Delta] _dS still not available after retry');
+              showError();
+            }
+          }, 2000);
+        }
+      }, 1000);
+    }, LOCKER_DELAY_MS);
+  }
+
+  function showAdBlockError() {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    stepGenerate.hidden = true;
+    stepOffers.hidden   = false;
+    stepOffers.innerHTML =
+      '<div style="padding:20px;color:#ff8a8a;font-size:14px;line-height:1.5">' +
+        '<strong>Ad Blocker Detected</strong><br><br>' +
+        'Please disable your ad blocker or Brave Shields to continue.<br><br>' +
+        '<em style="font-size:12px;color:#c4b5fd">' +
+        'If using Brave: Click the shield icon in the address bar and disable "Block ads and trackers"<br><br>' +
+        'Then reload the page.' +
+        '</em>' +
+      '</div>';
+  }
+
+  function showError() {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    stepGenerate.hidden = true;
+    stepOffers.hidden   = false;
+    stepOffers.innerHTML =
+      '<div style="padding:20px;color:#ff8a8a;font-size:14px;line-height:1.5">' +
+        'Could not open the content locker.<br>Please reload the page and try again.' +
+      '</div>';
+  }
+
+  /* ---------- MODAL CLOSE ---------- */
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal || e.target.classList.contains('delta-modal-backdrop')) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  });
+})();
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"272c85563e424ea48e577fee67f485ab","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
